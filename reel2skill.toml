@@ -1,0 +1,83 @@
+# reel-to-skill default settings. They ship with the tool.
+# Your own settings go in your private data repo's reel2skill.toml, and settings for one
+# computer (where your data repo is, which agent) in ~/.config/reel2skill/config.toml.
+# `reel2skill init-data` and `reel2skill setup` write those for you.
+
+[repos]
+# Your private data repo (inbox, plans, skills library, usage, reports, install log).
+# Set per computer by `reel2skill init-data <folder> --github owner/name`.
+data_dir = ""
+data_github = ""
+# One-repo setup: keep personal data in this (private!) tool repo instead. Off by default,
+# so personal data can't land in a public tool repo by accident.
+data_in_tool_repo = false
+
+[agent]
+# Which coding agent you use: "claude-code", "codex", "agents" (any agent that reads
+# ~/.agents/skills), or "auto" to pick the one installed. `reel2skill setup --agent ...` sets it.
+name = "auto"
+# Only for "agents": the command the schedule runs to write plans unattended.
+# {prompt_file} is replaced with the prompt's path, {repo} with this folder.
+headless_command = ""
+
+[inbox]
+# Folders reels arrive in. "inbox" is the folder in your data repo (where Muse and
+# the GitHub Shortcut write). Add your iCloud folder too if you use the iCloud Shortcut, e.g.
+# "~/Library/Mobile Documents/iCloud~is~workflow~my~workflows/Documents/reel-inbox"
+dirs = ["inbox"]
+# Pull new reels from GitHub (git pull --ff-only) when your agent starts.
+git_pull = true
+
+[decoder]
+# faster-whisper model: tiny, base, small, medium, large-v3. "small" is a good
+# balance on a laptop CPU. The model downloads once (about 500 MB for small).
+whisper_model = "small"
+# Spoken language code ("en", "hi", ...) or "auto".
+language = "auto"
+# How many still frames to keep from each reel.
+frames = 6
+# Read text on screen in the frames: "auto" (use RapidOCR or Tesseract if
+# installed), "off".
+ocr = "auto"
+# Private reels need a login. Leave empty to never use your cookies. To allow it,
+# name a browser yt-dlp can read cookies from: "chrome", "firefox", "safari", "edge".
+cookies_from_browser = ""
+# Start decoding new reels in the background when your agent starts.
+decode_on_start = true
+# When an AI (Muse, ChatGPT...) already sent a handoff file for a reel, skip the
+# download and use its notes. Set true to also download and transcribe the reel.
+handoff_also_decode_video = false
+
+[skills]
+# Your skills library inside this repo. Each skill is skills/<name>/SKILL.md.
+dir = "skills"
+# Where your agent looks for skills. Leave empty to use your agent's usual folder
+# (~/.claude/skills for Claude Code, ~/.agents/skills for Codex and others).
+link_dir = ""
+
+[tracker]
+# Days between cleanup reminders.
+report_every_days = 30
+# A skill not used for this many days counts as "not used lately".
+stale_days = 45
+# How alike two skill descriptions must be (0 to 1) to be called repeats.
+duplicate_threshold = 0.55
+# Save a small usage summary to usage/summary.json in your data repo and push it, so
+# cloud runs can give usage tips. Only skill names, where each came from, use counts
+# and dates: no prompts, file paths, project names or file contents.
+# `reel2skill share-usage on` / `off`.
+share_summary = false
+
+[discover]
+# Off until you say yes. The skill-finder skill asks you, then turns this on.
+enabled = false
+# How often to look for new skills, in days (7 = weekly, 2 = every other day).
+every_days = 7
+# Only repos created in this many days count as "new".
+window_days = 30
+# What to look for: "skill", "mcp", "plugin".
+kinds = ["skill", "mcp", "plugin"]
+min_stars = 5
+top = 5
+# Topics you care about, to help the fit score, e.g. ["data science", "react"].
+interests = []

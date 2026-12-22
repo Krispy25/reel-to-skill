@@ -1,0 +1,13 @@
+# Example of this computer's own settings. The real file lives OUTSIDE both repos, at
+# ~/.config/reel2skill/config.toml, and `reel2skill init-data` / `reel2skill setup --agent`
+# write it for you. Copy this only if you want to set it by hand.
+
+[repos]
+# Where your private data repo is cloned on this computer.
+data_dir = "~/reel-to-skill-inbox"
+# The same repo on GitHub (owner/name). Used to fill in the Muse skill.
+data_github = "YOU/reel-to-skill-inbox"
+
+[agent]
+# claude-code, codex, agents, or auto
+name = "auto"

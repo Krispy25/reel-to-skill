@@ -1,0 +1,25 @@
+# Heavy files made by the decoder (video, audio, frames). Never committed.
+.work/
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+# Local machine state
+.state/
+# Personal data belongs in your private data repo (reel2skill init-data), not here.
+# These keep it out of the tool repo by accident. (One-repo setups: reel2skill sync adds them with -f.)
+/inbox/*
+!/inbox/archive/
+/inbox/archive/*
+!/inbox/archive/.gitkeep
+/plans/*
+!/plans/.gitkeep
+/skills/*
+!/skills/.gitkeep
+/usage/*
+!/usage/.gitkeep
+/reports/*
+!/reports/.gitkeep
+/install-log.jsonl
