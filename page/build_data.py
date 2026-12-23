@@ -125,17 +125,19 @@ def main() -> int:
         "skill": s.get("name", ""),
         "from": s.get("from", ""),
         "uses": int(s.get("uses") or 0),
-        "uses_30d": int(s.get("uses_30d") or 0),
-        "last_used": iso_utc(s.get("last_used", "")),
+        "uses_30d": int(s["uses_30d"]) if s.get("uses_30d") is not None else None,
+        "last_used": iso_utc(s.get("last_used", "")) or (s.get("last_used") or "")[:10],
         "added": s.get("added", ""),
         "flags": ", ".join(flags.get(s.get("name", ""), [])),
     } for s in summary.get("skills") or []]
     skills.sort(key=lambda r: (-r["uses"], r["skill"]))
+    # A backfill summary (from an agent's history) has no counters of its own, so add them up.
     info = [{
         "summary_written": iso_utc(summary.get("generated_at", "")),
-        "logging_since": iso_utc(summary.get("logging_since", "")),
-        "uses_logged": int(summary.get("uses_logged") or 0),
+        "logging_since": iso_utc(summary.get("logging_since", "")) or (summary.get("history_since") or "")[:10],
+        "uses_logged": int(summary["uses_logged"]) if summary.get("uses_logged") is not None else sum(r["uses"] for r in skills),
         "skill_count": int(summary.get("skill_count") or len(skills)),
+        "source": str(summary.get("source") or "usage tracker")[:80],
         "repeat_groups": len(repeats),
     }]
     me = Path(__file__).read_text()
